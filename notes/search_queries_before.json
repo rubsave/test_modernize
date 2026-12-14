@@ -1,0 +1,15 @@
+{
+ "_source": "bakerydemodb를 읽기 전용으로 읽은 값(2026-12-14, SHA-256 d570eabc…707d2d5). 올리는 동안 옛 테이블(wagtailsearch_query · wagtailsearch_querydailyhits)이 새 테이블로 넘어오지 않을 수 있어(notes/gap.md) 빼 둔 것. 올린 뒤 wagtailsearchpromotions_* 에 그대로 다시 넣는다",
+ "queries": [
+  {"id": 1, "query_string": "chocolate"},
+  {"id": 2, "query_string": "london"},
+  {"id": 3, "query_string": "circus"},
+  {"id": 4, "query_string": "bread"}
+ ],
+ "daily_hits": [
+  {"id": 1, "query_id": 1, "date": "2019-02-11", "hits": 2},
+  {"id": 2, "query_id": 2, "date": "2019-02-15", "hits": 1},
+  {"id": 3, "query_id": 3, "date": "2019-02-24", "hits": 1},
+  {"id": 4, "query_id": 4, "date": "2026-12-14", "hits": 1}
+ ]
+}

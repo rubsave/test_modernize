@@ -37,7 +37,7 @@ CLAUDE.md에 위치 · 이름 규칙이 없어 `manage.py test`가 저장소 루
 | 20 | 영업 상태 · 요일별 시간 · 주소 | `test_20_status_hours_address` | ★ P6 · P10 | locations.json `details` · `status_text` | 여섯 곳 × 두 시각에서 상태 문구 · 시간 · 주소가 같다 | 시각 처리 변화(시간대) · 영업시간 관계 유실 |
 | 21 | 이름순 · 「Map」 링크 | `test_21_order_and_map_links` | | locations.json `index` | 여섯 이름 순서 · Map 링크 주소가 같다 | |
 | 22 | 지도가 들어 있다 | `test_22_map_on_location_page` | | locations.json `details` | 지도 스크립트 · 중심 좌표 · 지도 칸이 같다 | |
-| 23 | `bread` 검색 | `test_search.SearchTests.test_23_search_bread` | ★ P8 | search.json `bread` | 문구 · 결과 여섯 줄이 같다 | `Query` 임포트로 500 · 검색 백엔드가 결과를 바꿈 |
+| 23 | `bread` 검색 | `test_search.SearchTests.test_23_search_bread` | ★ P8 | search.json `bread` | 문구 · 결과가 같다(올린 뒤: 다섯 줄. Bagel 줄은 8.1에서 뺌, `notes/decisions.md`) | `Query` 임포트로 500 · 검색 백엔드가 결과를 바꿈 |
 | 24 | 문의 보내기 → 감사 화면 | `test_contact.ContactTests.test_24_send_message_shows_thanks` | ★ P12 | contact.json | 입력 칸 · 감사 문구 · 저장된 제출 · 알림 메일이 같다 | 폼 저장 형식 변화(JSON) · 감사 화면 빠짐 |
 | 25 | 갤러리 소개 문구 · 그림 목록 | `test_gallery_about.GalleryAboutTests.test_25_gallery_intro_and_images` | P14 | gallery_about.json `gallery` | 소개 문구 · 그림 11개가 같다 | 이미지 렌디션 실패 |
 | 26 | 소개 → 제목 About | `test_26_about_title` | | gallery_about.json `about` | h1 · 탭 제목이 같다 | |
@@ -76,7 +76,21 @@ OK
 
 실행한 테스트는 34개다(0개가 아니다).
 
-## 비교표 (원본 기대값 ↔ 지금 코드)
+## 올린 뒤 실행 (`.venv312`: Python 3.12.16 · Wagtail 8.1.1 · Django 6.1.4, 2026-12-14)
+
+```
+Found 34 test(s).
+System check identified no issues (0 silenced).
+Ran 34 tests in 6.709s
+OK
+```
+
+원본(`.venv`)과 다른 점은 둘뿐이다. 둘 다 `notes/decisions.md`에 적었다.
+- 예제 데이터 fixture를 8.1 형식으로 바꿨다(모델 이름 · 필드 형식만, 내용은 그대로).
+- 「bread」 검색에서 Bagel이 빠진다(원본의 오검색을 8.1이 바로잡음). `tests/expected/search.json` 한 줄과 `tests/test_search.py`의 빵 결과 수(2 → 1)가 바뀌었다.
+나머지 기대값 33개 영역은 원본 출력 그대로 통과한다.
+
+## 비교표 (원본 기대값 ↔ 지금 코드) — 올리기 전 기준선
 
 지금 코드는 `legacy-start`와 같다(`git diff legacy-start`에 앱 코드 · requirements가 없다). 그래서 이 표는 기준선이 서는지를 보여 준다.
 
@@ -108,7 +122,7 @@ OK
 
 ## 사람이 판단할 것
 
-1. **keep.md 검색 줄과 원본 출력이 말이 다르다.** keep.md: 「빵(Bread · Bagel Bread · Black bread)과 블로그 글」. 원본 출력: 빵 둘(「Bread Bagel」 · 「Bread Black bread」 = 앞 글자 Bread + 링크 Bagel · Black bread)과 블로그 글 넷(Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread). 기대값은 원본 출력을 썼다. keep.md의 줄을 고칠지 정해 주세요.
+1. **(해결됨 — decisions.md)** **keep.md 검색 줄과 원본 출력이 말이 다르다.** keep.md: 「빵(Bread · Bagel Bread · Black bread)과 블로그 글」. 원본 출력: 빵 둘(「Bread Bagel」 · 「Bread Black bread」 = 앞 글자 Bread + 링크 Bagel · Black bread)과 블로그 글 넷(Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread). 기대값은 원본 출력을 썼다. keep.md의 줄을 고칠지 정해 주세요.
 2. **keep.md에 없는 기능(problems.md의 「깨질 수 있는 기능」에는 있다).** 기대값이 없어 테스트를 만들지 않았다.
    - 빵 본문 · 매장 본문 · 홈 본문(StreamField, P6): keep.md에는 블로그 글 본문(13)과 소개 본문(28)만 있다.
    - 이미지가 모두 뜨는지(깨진 이미지 0, P14): 갤러리 `<img>` 개수까지만 본다. 이미지 주소를 실제로 열지는 않는다.
