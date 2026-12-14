@@ -1,0 +1,20 @@
+{
+ "_source": "legacy-start(64a1021) 코드 + .venv(Wagtail 2.16.3 / Django 4.0.10 / Python 3.10) 테스트 DB(예제 데이터)에서 tests/observe.py로 뽑은 출력. 2026-12-14",
+ "_original_quirks": [
+  "빵 결과의 앞 글자는 「Bread」이고(「Bread Bagel」 = 앞 글자 Bread + 링크 Bagel), 블로그 글은 「Blog post:」다",
+  "검색 화면은 탭 제목에 화면 제목이 붙지 않는다(menu.json 참고)"
+ ],
+ "bread": {
+  "status": 200,
+  "h1": ["Search results"],
+  "lead": ["You searched for “bread”"],
+  "results": [
+   {"text": "Bread Bagel", "links": [["Bagel", "/breads/bagel/"]]},
+   {"text": "Bread Black bread", "links": [["Black bread", "/breads/black-bread/"]]},
+   {"text": "Blog post: Bread and Circuses", "links": [["Bread and Circuses", "/blog/bread-circuses/"]]},
+   {"text": "Blog post: The Great Icelandic Baking Show", "links": [["The Great Icelandic Baking Show", "/blog/icelandic-baking/"]]},
+   {"text": "Blog post: The Joy of (Baking) Soda", "links": [["The Joy of (Baking) Soda", "/blog/joy-baking-soda/"]]},
+   {"text": "Blog post: The Greatest Thing Since Sliced Bread", "links": [["The Greatest Thing Since Sliced Bread", "/blog/sliced-bread/"]]}
+  ]
+ }
+}

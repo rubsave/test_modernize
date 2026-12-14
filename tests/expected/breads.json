@@ -1,0 +1,38 @@
+{
+ "_source": "legacy-start(64a1021) 코드 + .venv(Wagtail 2.16.3 / Django 4.0.10 / Python 3.10) 테스트 DB(예제 데이터)에서 tests/observe.py로 뽑은 출력. 2026-12-14",
+ "_original_quirks": [
+  "목록 순서는 「최근 게시 순」이라고 하지만 실제로는 Bolani에서 Anadama로 이름 역순이다(게시 시각이 그렇게 저장돼 있다)",
+  "쪽 번호의 「(current)」는 화면에 보이지 않는 보조 글자다"
+ ],
+ "index": {
+  "status": 200,
+  "h1": ["Breads"],
+  "items": [
+   ["Bolani Origin Afghanistan Type Flatbread", "/breads/bolani/"],
+   ["Black bread Origin Scandinavia Type Rye bread", "/breads/black-bread/"],
+   ["Bhakri Origin India Pakistan Type Unleavened Flatbread", "/breads/bhakri/"],
+   ["Bazin Origin Libya Type Unleavened bread", "/breads/bazin/"],
+   ["Bammy Origin Jamaica Type Flatbread", "/breads/bammy/"],
+   ["Baguette Origin France Type Yeast bread", "/breads/baguette-french-stick-french-bread/"],
+   ["Bagel Origin Polish/Ashkenazi Jewish Type Yeast bread", "/breads/bagel/"],
+   ["Arepa Origin South America (Northern) Type Cornbread", "/breads/arepa/"],
+   ["Appam Origin India (Kerala) Sri Lanka Type Varies widely", "/breads/appam-hoppers/"],
+   ["Anpan Origin Japan Type Sweet bun", "/breads/anpan/"],
+   ["Anadama Origin United States (New England) Type Yeast bread", "/breads/anadama-bread/"]
+  ],
+  "pagination": "previous 1 (current) next"
+ },
+ "details": {
+  "/breads/bolani/": {"status": 200, "h1": ["Bolani"], "meta": ["Origin Afghanistan", "Type Flatbread"]},
+  "/breads/black-bread/": {"status": 200, "h1": ["Black bread"], "meta": ["Origin Scandinavia", "Type Rye bread"]},
+  "/breads/bhakri/": {"status": 200, "h1": ["Bhakri"], "meta": ["Origin India Pakistan", "Type Unleavened Flatbread"]},
+  "/breads/bazin/": {"status": 200, "h1": ["Bazin"], "meta": ["Origin Libya", "Type Unleavened bread"]},
+  "/breads/bammy/": {"status": 200, "h1": ["Bammy"], "meta": ["Origin Jamaica", "Type Flatbread"]},
+  "/breads/baguette-french-stick-french-bread/": {"status": 200, "h1": ["Baguette"], "meta": ["Origin France", "Type Yeast bread"]},
+  "/breads/bagel/": {"status": 200, "h1": ["Bagel"], "meta": ["Origin Polish/Ashkenazi Jewish", "Type Yeast bread"]},
+  "/breads/arepa/": {"status": 200, "h1": ["Arepa"], "meta": ["Origin South America (Northern)", "Type Cornbread"]},
+  "/breads/appam-hoppers/": {"status": 200, "h1": ["Appam"], "meta": ["Origin India (Kerala) Sri Lanka", "Type Varies widely"]},
+  "/breads/anpan/": {"status": 200, "h1": ["Anpan"], "meta": ["Origin Japan", "Type Sweet bun"]},
+  "/breads/anadama-bread/": {"status": 200, "h1": ["Anadama"], "meta": ["Origin United States (New England)", "Type Yeast bread"]}
+ }
+}

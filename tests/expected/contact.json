@@ -1,0 +1,21 @@
+{
+ "_source": "legacy-start(64a1021) 코드 + .venv(Wagtail 2.16.3 / Django 4.0.10 / Python 3.10) 테스트 DB(예제 데이터)에서 tests/observe.py로 뽑은 출력. 2026-12-14",
+ "form": {
+  "status": 200,
+  "h1": ["Contact Us"],
+  "labels": ["Subject", "Your Name", "Your Email", "Purpose", "Body"]
+ },
+ "sent": {
+  "post": {"subject": "Hello", "your_name": "Test User", "your_email": "test@example.com", "purpose": "Question", "body": "Is the bread fresh?"},
+  "thanks": {
+   "status": 200,
+   "h1": ["Contact Us"],
+   "text": "Contact Us Thanks! We've received your message and will get back to you shortly."
+  },
+  "submissions_before": 1,
+  "submissions_after": 2,
+  "saved_data": {"subject": "Hello", "your_name": "Test User", "your_email": "test@example.com", "purpose": "Question", "body": "Is the bread fresh?"},
+  "mail_subjects": ["Contact message from Wagtail Demo site"],
+  "mail_to": [["us@example.com"]]
+ }
+}

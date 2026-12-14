@@ -1,0 +1,90 @@
+{
+ "_source": "legacy-start(64a1021) 코드 + .venv(Wagtail 2.16.3 / Django 4.0.10 / Python 3.10) 테스트 DB(예제 데이터)에서 tests/observe.py로 뽑은 출력. 2026-12-14",
+ "_original_quirks": [
+  "태그 화면(/blog/tags/yeast/)과 검색 화면은 탭 제목에 화면 제목이 붙지 않고(「Wagtail demo bakery」뿐) 빵 부스러기도 없다",
+  "블로그 목록의 탭 제목은 화면 제목이 아니라 SEO 제목(「Wagtail Bakeries Blog」)이다"
+ ],
+ "screens": [
+  "/", "/breads/", "/locations/", "/blog/", "/gallery/", "/contact-us/", "/about/",
+  "/blog/icelandic-baking/", "/breads/bolani/", "/locations/akranes/",
+  "/blog/tags/yeast/", "/search/?q=bread"
+ ],
+ "menu_links": [
+  ["Breads", "/breads/"],
+  ["Locations", "/locations/"],
+  ["Blog", "/blog/"],
+  ["Gallery", "/gallery/"],
+  ["Contact Us", "/contact-us/"],
+  ["About", "/about/"]
+ ],
+ "mobile_menu": {
+  "button_label": "Mobile menu",
+  "menu_links_in_target": [
+   ["Breads", "/breads/"],
+   ["Locations", "/locations/"],
+   ["Blog", "/blog/"],
+   ["Gallery", "/gallery/"],
+   ["Contact Us", "/contact-us/"],
+   ["About", "/about/"]
+  ]
+ },
+ "footer": {
+  "link_hrefs": [
+   "https://github.com/wagtail/wagtail",
+   "https://twitter.com/wagtailcms",
+   "https://wagtail.org/"
+  ],
+  "text": "Copyright The Wagtail Bakery, 2019. All rights reserved. \"If you read a lot you're well read / If you eat a lot you're well bread.\""
+ },
+ "tab_titles": {
+  "/": "Wagtail demo bakery Home",
+  "/breads/": "Wagtail demo bakery Breads",
+  "/locations/": "Wagtail demo bakery Locations",
+  "/blog/": "Wagtail demo bakery Wagtail Bakeries Blog",
+  "/gallery/": "Wagtail demo bakery Gallery",
+  "/contact-us/": "Wagtail demo bakery Contact Us",
+  "/about/": "Wagtail demo bakery About",
+  "/blog/icelandic-baking/": "Wagtail demo bakery The Great Icelandic Baking Show",
+  "/breads/bolani/": "Wagtail demo bakery Bolani",
+  "/locations/akranes/": "Wagtail demo bakery Akranes",
+  "/blog/tags/yeast/": "Wagtail demo bakery",
+  "/search/?q=bread": "Wagtail demo bakery"
+ },
+ "breadcrumbs": {
+  "/": {"text": "", "links": []},
+  "/breads/": {"text": "Home Breads", "links": [["Home", "/"]]},
+  "/locations/": {"text": "Home Locations", "links": [["Home", "/"]]},
+  "/blog/": {"text": "Home Blog", "links": [["Home", "/"]]},
+  "/gallery/": {"text": "Home Gallery", "links": [["Home", "/"]]},
+  "/contact-us/": {"text": "Home Contact Us", "links": [["Home", "/"]]},
+  "/about/": {"text": "Home About", "links": [["Home", "/"]]},
+  "/blog/icelandic-baking/": {"text": "Home Blog The Great Icelandic Baking Show", "links": [["Home", "/"], ["Blog", "/blog/"]]},
+  "/breads/bolani/": {"text": "Home Breads Bolani", "links": [["Home", "/"], ["Breads", "/breads/"]]},
+  "/locations/akranes/": {"text": "Home Locations Akranes", "links": [["Home", "/"], ["Locations", "/locations/"]]},
+  "/blog/tags/yeast/": {"text": "", "links": []},
+  "/search/?q=bread": {"text": "", "links": []}
+ },
+ "home": {
+  "status": 200,
+  "h1": ["Welcome to the Wagtail Bakery!"],
+  "learn_more_links": [["Learn more about Wagtail", "/about/"]],
+  "promo_headings": ["Our most excellent bread"],
+  "sections": [
+   {"heading": "Breads", "items": ["Anadama", "Anpan", "Appam", "Arepa"]},
+   {"heading": "Locations", "items": ["Hof", "Reykjavik", "Vik"]},
+   {"heading": "Blog", "items": [
+    "Tracking Wild Yeast",
+    "Bread and Circuses",
+    "The Great Icelandic Baking Show",
+    "The Joy of (Baking) Soda",
+    "The Greatest Thing Since Sliced Bread",
+    "Desserts with Benefits"
+   ]}
+  ]
+ },
+ "not_found": {
+  "status": 404,
+  "h1": ["Page not found"],
+  "h2": ["Sorry, this page could not be found."]
+ }
+}
