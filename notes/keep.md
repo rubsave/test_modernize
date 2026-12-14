@@ -34,7 +34,8 @@
 - 매장 하나를 연다 → 지도가 들어 있다
 
 ## 검색
-- `bread`로 검색한다(`/search/?q=bread`) → 「You searched for “bread”」 아래 빵(Bread · Bagel Bread · Black bread)과 블로그 글(Blog post: …) 결과가 나온다
+- `bread`로 검색한다(`/search/?q=bread`) → 「You searched for “bread”」 아래 빵(앞 글자 「Bread」 + Bagel · Black bread)과 블로그 글(Blog post: …) 4개가 나온다
+  - 정정(2026-12-14): 처음 「Bread · Bagel Bread · Black bread」로 적은 것은 화면 글자를 잘못 나눈 것이다. 원본의 빵 결과는 Bagel · Black bread 둘이다. Bagel은 원본의 오검색이라 8.1에서는 Black bread 하나만 나온다(`notes/decisions.md`)
 
 ## 문의
 - 문의 `/contact-us/`에서 제목 · 이름 · 이메일 · 내용을 채워 보낸다 → 「Thanks! We've received your message and will get back to you shortly.」 화면이 뜬다

@@ -14,5 +14,6 @@ class SearchTests(FeatureTestCase):
         self.assertEqual(got, EXPECTED['bread'])
         self.assertEqual(got['lead'], ['You searched for “bread”'])
         kinds = [r['text'].split(' ')[0] for r in got['results']]
-        self.assertEqual(kinds.count('Bread'), 2)
+        # 8.1에서 바뀐 점(A안): 원본은 이미지 id 39(Rye Bread)와 id가 겹친 Bagel도 걸렸다(오검색). 지금은 Black bread 하나.
+        self.assertEqual(kinds.count('Bread'), 1)
         self.assertEqual(kinds.count('Blog'), 4)

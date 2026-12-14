@@ -54,15 +54,15 @@ INSTALLED_APPS = [
     'wagtail.admin',
     'wagtail.api.v2',
     'wagtail.locales',
-    'wagtail.contrib.modeladmin',
+    'wagtail_modeladmin',
     'wagtail.contrib.routable_page',
     'wagtail.contrib.simple_translation',
-    'wagtail.core',
+    'wagtail',
 
     'rest_framework',
     'modelcluster',
     'taggit',
-    'wagtailfontawesome',
+    'bakerydemo.fontawesome_compat',
     'debug_toolbar',
 
     'django.contrib.admin',
@@ -149,8 +149,6 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_L10N = True
-
 USE_TZ = True
 
 
@@ -162,9 +160,18 @@ STATICFILES_FINDERS = [
     'django.contrib.staticfiles.finders.AppDirectoriesFinder',
 ]
 
+import importlib.util  # noqa: E402
+
+# wagtailfontawesome 패키지는 Wagtail 8.1에서 임포트가 깨져 INSTALLED_APPS에 넣지 않는다.
+# 정적 파일(CSS · 글꼴)만 설치된 패키지에서 가져온다(bakerydemo.fontawesome_compat 참고).
+_fa_spec = importlib.util.find_spec('wagtailfontawesome')
+_fa_static = (
+    [os.path.join(list(_fa_spec.submodule_search_locations)[0], 'static')] if _fa_spec else []
+)
+
 STATICFILES_DIRS = [
     os.path.join(PROJECT_DIR, 'static'),
-]
+] + _fa_static
 
 STATIC_ROOT = os.path.join(PROJECT_DIR, 'collect_static')
 STATIC_URL = '/static/'

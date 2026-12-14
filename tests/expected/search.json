@@ -9,7 +9,6 @@
   "h1": ["Search results"],
   "lead": ["You searched for “bread”"],
   "results": [
-   {"text": "Bread Bagel", "links": [["Bagel", "/breads/bagel/"]]},
    {"text": "Bread Black bread", "links": [["Black bread", "/breads/black-bread/"]]},
    {"text": "Blog post: Bread and Circuses", "links": [["Bread and Circuses", "/blog/bread-circuses/"]]},
    {"text": "Blog post: The Great Icelandic Baking Show", "links": [["The Great Icelandic Baking Show", "/blog/icelandic-baking/"]]},
